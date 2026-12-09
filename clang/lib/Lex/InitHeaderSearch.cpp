@@ -226,6 +226,7 @@ bool InitHeaderSearch::ShouldAddDefaultIncludePaths(
   case llvm::Triple::OpenBSD:
   case llvm::Triple::PS4:
   case llvm::Triple::PS5:
+  case llvm::Triple::QOS:
   case llvm::Triple::RTEMS:
   case llvm::Triple::Serenity:
   case llvm::Triple::Solaris:

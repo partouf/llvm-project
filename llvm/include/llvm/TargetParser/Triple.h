@@ -355,7 +355,8 @@ public:
     Firmware,
     QURT,
     H2,
-    LastOSType = H2
+    QOS,
+    LastOSType = QOS
   };
   enum EnvironmentType {
     UnknownEnvironment,
@@ -867,6 +868,9 @@ public:
   /// Tests whether the OS is H2.
   bool isOSH2() const { return getOS() == Triple::H2; }
 
+  /// Tests whether the OS is QOS.
+  bool isOSQOS() const { return getOS() == Triple::QOS; }
+
   /// Tests whether the OS uses the ELF binary format.
   bool isOSBinFormatELF() const { return getObjectFormat() == Triple::ELF; }
 
@@ -1324,7 +1328,7 @@ public:
   /// Note: Android API level 29 (10) introduced ELF TLS.
   bool hasDefaultEmulatedTLS() const {
     return (isAndroid() && isAndroidVersionLT(29)) || isOSOpenBSD() ||
-           isWindowsCygwinEnvironment() || isOHOSFamily();
+           isWindowsCygwinEnvironment() || isOHOSFamily() || isOSQOS();
   }
 
   /// True if the target uses TLSDESC by default.

@@ -177,7 +177,8 @@ public:
         IsWin32StructABI(Win32StructABI), IsSoftFloatABI(SoftFloatABI),
         IsMCUABI(CGT.getTarget().getTriple().isOSIAMCU()),
         IsLinuxABI(CGT.getTarget().getTriple().isOSLinux() ||
-                   CGT.getTarget().getTriple().isOSCygMing()),
+                   CGT.getTarget().getTriple().isOSCygMing() ||
+                   CGT.getTarget().getTriple().isOSQOS()),
         DefaultNumRegisterParameters(NumRegisterParameters) {}
 };
 

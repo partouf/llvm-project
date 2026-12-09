@@ -1444,6 +1444,21 @@ TEST(TripleTest, ParsedIDs) {
   EXPECT_EQ(Triple::Serenity, T.getOS());
   EXPECT_EQ(Triple::UnknownEnvironment, T.getEnvironment());
 
+  T = Triple("i686-pc-qos");
+  EXPECT_EQ(Triple::x86, T.getArch());
+  EXPECT_EQ(Triple::PC, T.getVendor());
+  EXPECT_EQ(Triple::QOS, T.getOS());
+  EXPECT_EQ(Triple::UnknownEnvironment, T.getEnvironment());
+  EXPECT_TRUE(T.isOSQOS());
+  EXPECT_TRUE(T.isOSBinFormatELF());
+  EXPECT_TRUE(T.hasDefaultEmulatedTLS());
+
+  T = Triple("i386-unknown-qos");
+  EXPECT_EQ(Triple::x86, T.getArch());
+  EXPECT_EQ(Triple::UnknownVendor, T.getVendor());
+  EXPECT_EQ(Triple::QOS, T.getOS());
+  EXPECT_EQ(Triple::UnknownEnvironment, T.getEnvironment());
+
   T = Triple("aarch64-unknown-linux-pauthtest");
   EXPECT_EQ(Triple::aarch64, T.getArch());
   EXPECT_EQ(Triple::UnknownVendor, T.getVendor());

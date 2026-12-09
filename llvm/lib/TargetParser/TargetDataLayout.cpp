@@ -398,6 +398,8 @@ static std::string computeX86DataLayout(const Triple &TT) {
   // The stack is aligned to 32 bits on some ABIs and 128 bits on others.
   if ((!Is64Bit && TT.isOSWindows()) || TT.isOSIAMCU())
     Ret += "-a:0:32-S32";
+  else if (!Is64Bit && TT.isOSQOS())
+    Ret += "-S32";
   else
     Ret += "-S128";
 
