@@ -1173,6 +1173,9 @@ protected:
                     MacroBuilder &Builder) const override {
     // QOS is not a Unix: no __unix__, __linux__ or __gnu_linux__.
     Builder.defineMacro("__QOS__", "1");
+    // As with g++ and on Linux: libstdc++ needs it.
+    if (Opts.CPlusPlus)
+      Builder.defineMacro("_GNU_SOURCE");
   }
 
 public:
